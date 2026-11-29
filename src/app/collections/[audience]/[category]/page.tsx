@@ -52,7 +52,7 @@ export default async function CategoryPage({
   const categoryName = initialProducts[0].category;
 
   return (
-    <div className="min-h-screen">
+    <div className={`min-h-screen audience-theme audience-theme--${route.audience}`}>
       <SiteHeader />
       <main>
         <Container className="py-16 sm:py-24">

@@ -6,9 +6,9 @@ const footerGroups = [
   {
     title: "Shop",
     links: [
-      { label: "Men", href: "/collections/men" },
-      { label: "Women", href: "/collections/women" },
-      { label: "New Drop", href: "/#current-drop" },
+      { label: "Men", href: "/men" },
+      { label: "Women", href: "/women" },
+      { label: "New Drop", href: "/#edition-cycle" },
       { label: "Collections", href: "/collections" },
     ],
   },

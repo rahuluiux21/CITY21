@@ -7,7 +7,7 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { ProductCard } from "@/components/product-card";
-import { formatPrice, searchProducts } from "@/lib/catalog";
+import { formatPrice, searchProducts, type Audience } from "@/lib/catalog";
 
 const RECENT_SEARCH_KEY = "city21-preview-searches-v1";
 const emptyRecentSearches: string[] = [];
@@ -83,21 +83,26 @@ function clearRecent() {
   notifyRecent();
 }
 
-export function SearchExperience({ initialQuery = "" }: { initialQuery?: string }) {
+export function SearchExperience({
+  initialQuery = "",
+  initialAudience = "all",
+}: {
+  initialQuery?: string;
+  initialAudience?: Audience | "all";
+}) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
+  const [audience, setAudience] = useState<Audience | "all">(initialAudience);
   const { recent, remember, clear } = useRecentSearches();
   const normalized = query.trim();
-  const matches = searchProducts(normalized);
+  const matches = searchProducts(normalized).filter((product) =>
+    audience === "all" || product.audience === audience,
+  );
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!normalized) {
-      router.push("/search");
-      return;
-    }
-    remember(normalized);
-    router.push(`/search?q=${encodeURIComponent(normalized)}`);
+    if (normalized) remember(normalized);
+    router.push(getSearchUrl(normalized, audience));
   }
 
   return (
@@ -114,6 +119,20 @@ export function SearchExperience({ initialQuery = "" }: { initialQuery?: string 
           placeholder="Search the preview edit"
           className="min-h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
         />
+        <label className="sr-only" htmlFor="search-audience">Filter by edition</label>
+        <select
+          id="search-audience"
+          value={audience}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            if (value === "all" || value === "men" || value === "women") setAudience(value);
+          }}
+          className="max-w-28 bg-transparent text-xs"
+        >
+          <option value="all">All editions</option>
+          <option value="women">Women</option>
+          <option value="men">Men</option>
+        </select>
         <button type="submit" className="text-xs font-medium uppercase tracking-[0.14em]">Search</button>
       </form>
 
@@ -125,7 +144,7 @@ export function SearchExperience({ initialQuery = "" }: { initialQuery?: string 
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {recent.map((item) => (
-              <button key={item} type="button" onClick={() => { setQuery(item); router.push(`/search?q=${encodeURIComponent(item)}`); }} className="border px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>
+              <button key={item} type="button" onClick={() => { setQuery(item); router.push(getSearchUrl(item, audience)); }} className="border px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>
                 {item}
               </button>
             ))}
@@ -134,7 +153,11 @@ export function SearchExperience({ initialQuery = "" }: { initialQuery?: string 
       ) : null}
 
       <p className="mt-6 text-xs text-secondary" aria-live="polite">
-        {normalized ? `${matches.length} preview ${matches.length === 1 ? "piece" : "pieces"} for “${normalized}”` : "Search by product, category, audience, or description."}
+        {normalized
+          ? audience === "all"
+            ? `Preview matches for “${normalized}”. Select an edition to see its result count.`
+            : `${matches.length} preview ${matches.length === 1 ? "piece" : "pieces"} in the ${audience} edition for “${normalized}”.`
+          : "Search by product, category, audience, or description."}
       </p>
       {matches.length ? (
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
@@ -150,6 +173,13 @@ export function SearchExperience({ initialQuery = "" }: { initialQuery?: string 
       </p>
     </div>
   );
+}
+
+function getSearchUrl(query: string, audience: Audience | "all") {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (audience !== "all") params.set("audience", audience);
+  return params.size ? `/search?${params}` : "/search";
 }
 
 export function SearchQuickPanel({ onNavigate }: { onNavigate: () => void }) {

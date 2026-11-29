@@ -54,7 +54,7 @@ export const products: CatalogProduct[] = [
     fabric: "100% cotton jersey",
     fit: "Relaxed fit. Take your usual size.",
     care: "Machine wash cold with similar colours. Do not tumble dry.",
-    images: [image("photo-1529139574466-a303027c1d8b"), image("photo-1515886657613-9f3515b0c78f")],
+    images: [image("photo-1521572163474-6864f9cf17ab")],
     variants: colors(5),
   },
   {
@@ -80,7 +80,7 @@ export const products: CatalogProduct[] = [
     fabric: "Cotton twill",
     fit: "Mid rise with a tapered leg.",
     care: "Machine wash cold. Iron on a medium setting.",
-    images: [image("photo-1473966968600-fa801b869a1a"), image("photo-1515886657613-9f3515b0c78f")],
+    images: [image("photo-1473966968600-fa801b869a1a")],
     variants: colors(2),
   },
   {
@@ -145,7 +145,7 @@ export const products: CatalogProduct[] = [
     fabric: "Polyester-viscose blend",
     fit: "High rise. Full length, wide leg.",
     care: "Dry clean recommended.",
-    images: [image("photo-1506629905607-d9c297d895e4"), image("photo-1490481651871-ab68de25d43d")],
+    images: [image("photo-1475178626620-a4d074967452"), image("photo-1490481651871-ab68de25d43d")],
     variants: colors(3),
   },
   {

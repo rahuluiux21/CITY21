@@ -88,7 +88,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-secondary">
           <Link href="/collections" className="hover:underline">Collections</Link>
           <span className="px-2">/</span>
-          <Link href={`/collections/${product.audience}`} className="hover:underline capitalize">{product.audience}</Link>
+          <Link href={`/${product.audience}`} className="hover:underline capitalize">{product.audience}</Link>
           <span className="px-2">/</span>
           <span>{product.category}</span>
         </nav>

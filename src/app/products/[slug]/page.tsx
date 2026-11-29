@@ -38,7 +38,7 @@ export default async function ProductPage({
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen">
+    <div className={`min-h-screen audience-theme audience-theme--${product.audience}`}>
       <SiteHeader />
       <main>
         <Container className="py-10 sm:py-16">

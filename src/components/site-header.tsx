@@ -9,9 +9,9 @@ import { SearchQuickPanel } from "@/components/search-experience";
 import { useStore } from "@/components/store-provider";
 
 const navigation = [
-  { label: "New Drop", href: "/#current-drop" },
-  { label: "Men", href: "/collections/men" },
-  { label: "Women", href: "/collections/women" },
+  { label: "New Drop", href: "/#edition-cycle" },
+  { label: "Men", href: "/men" },
+  { label: "Women", href: "/women" },
   { label: "Collections", href: "/collections" },
   { label: "Journal", href: "/journal" },
 ];
@@ -26,16 +26,19 @@ export function SiteHeader({ overHero = false }: SiteHeaderProps) {
   const { itemCount, wishlist } = useStore();
 
   return (
-    <header className={`sticky top-0 z-50 ${overHero ? "-mb-[88px] pt-4" : ""}`}>
+    <header
+      className={`sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 ${
+        overHero ? "-mb-[84px] sm:-mb-[88px]" : ""
+      }`}
+    >
       <div
-        className={`mx-auto flex h-[72px] max-w-[1440px] items-center justify-between rounded-full border px-5 shadow-sm backdrop-blur-xl transition-colors duration-300 sm:px-8 lg:px-12 ${overHero ? "text-white" : ""}`}
+        className={`mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between rounded-full border px-5 shadow-sm transition-colors duration-300 sm:px-8 lg:px-12 ${overHero ? "text-white" : ""}`}
         style={{
           borderColor: overHero
             ? "rgb(255 255 255 / 28%)"
             : "color-mix(in srgb, var(--border) 72%, transparent)",
-          background: overHero ? "rgb(23 23 23 / 34%)" : "transparent",
-          backdropFilter: "blur(18px) saturate(160%)",
-          WebkitBackdropFilter: "blur(18px) saturate(160%)",
+          background: overHero ? "rgb(23 23 23 / 34%)" : "var(--background)",
+          boxShadow: "0 8px 26px rgb(23 23 23 / 6%)",
         }}
       >
         <BrandLogo light={overHero} />
