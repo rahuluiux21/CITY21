@@ -1,0 +1,7 @@
+# The repository has no framework or build step yet: it is a static site
+# published straight from the repository root (index.html is the home page).
+#
+# When app code is added, update these settings to match it — for example,
+# a Vite app would use: command = "npm run build" and publish = "dist".
+[build]
+  publish = "."
